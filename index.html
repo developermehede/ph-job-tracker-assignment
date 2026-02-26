@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <!-- Tailwind Css Linkup -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="w-[85%] lg:w-[75%] mx-auto bg-blue-50 mt-16">
+    
+    <!-- Job Application Tracker -->
+    <header>
+        <h1 class="text-3xl lg:text-4xl font-bold text-[#002C5C] mb-6">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-3 lg:gap-6">
+            <div class="bg-white rounded-xl p-4 border-gray-200 border-2">
+                <P>Total</P>
+                <p class="text-2xl font-bold" id="total-count">0</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-gray-200 border-2">
+                <P>Interview</P>
+                <p class="text-2xl font-bold text-green-600" id="interview-count">0</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-gray-200 border-2">
+                <P>Rejected</P>
+                <p class="text-2xl font-bold text-red-500" id="rejected-count">0</p>
+            </div>
+        </div>
+        <hr class="my-6 text-gray-300 border-1">
+    </header>
+
+    <main>
+        <!-- Jobs Section -->
+         <section>
+            <div class="flex justify-between mb-6">
+                <div>
+                    <h2 class="text-[#002C5C] text-2xl font-bold">Available Jobs</h2>
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="toggleStyle('all-filter-btn')" class="bg-[#3B82F6] text-white px-6 py-2 rounded-lg cursor-pointer available-jobs-btn" id="all-filter-btn">All</button>
+                        <button onclick="toggleStyle('interview-filter-btn')" class="bg-white px-6 py-2 rounded-lg cursor-pointer available-jobs-btn" id="interview-filter-btn">Interview</button>
+                        <button onclick="toggleStyle('rejected-filter-btn')" class="bg-white px-6 py-2 rounded-lg cursor-pointer available-jobs-btn" id="rejected-filter-btn">Rejected</button>
+                    </div>
+                </div>
+                <div>
+                    <p><span id="tab-job-count">8</span> Jobs</p>
+                </div>
+            </div>
+         </section>
+         <!-- Filtered Card -->
+          <section id="filtered-section" class="hidden">
+
+          </section>
+
+         <!-- Job Post Card -->
+          <section id="allCards">
+             <!-- Job Card Container -->
+              <div class="flex-row space-y-6" id="job-post-container">
+                <!-- Job Card 1 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">Mobile First Corp</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">React Native Developer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Remote • Full-time • $130,000 - $175,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 2 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">WebFlow Agency</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">Web Designer & Developer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 3 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">DataViz Solutions </h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">Data Visualization Specialist</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Boston, MA • Full-time • $130,000 - $175,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 4 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">CloudFirst Inc</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">Backend Developer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Seattle, WA • Full-time • $140,000 - $190,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 5 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">Innovation Labs</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">UI/UX Engineer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Austin, TX • Full-time • $110,000 - $150,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 6 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">MegaCorp Solutions</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">JavaScript Developer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">New York, NY • Full-time • $130,000 - $170,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 7 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">StartupXYZ</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">Full Stack Engineer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">Remote • Full-time • $120,000 - $160,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+                <!-- Job Card 8 -->
+                <div class="flex justify-between bg-white rounded-lg p-6">
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-[#002C5C] card-title">TechCorp Industries</h4>
+                        <p class="text-2xl text-gray-600 mt-2 mb-4 card-sub-title">Senior Frontend Developer</p>
+                        <p class="text-xl text-gray-600 mb-4 card-job-details">San Francisco, CA • Full-time • $130,000 - $175,000</p>
+                        <button class="bg-blue-50 rounded text-[#002C5C] py-2 px-3 font-medium mb-2 job-status">NOT APPLIED</button>
+                        <p class="card-job-description">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                        <div class="flex gap-3 mt-4">
+                            <button class="border-green-400  cursor-pointer text-green-400 border-2 text-xl font-semibold py-2 px-3 rounded-lg interview-job-btn">INTERVIEW</button>
+                            <button class="border-red-400  cursor-pointer border-2 text-red-400 text-xl font-semibold py-2 px-3 rounded-lg rejected-job-btn">REJECTED</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img class="cursor-pointer delete-btn" src="icons/delete.svg" alt="">
+                    </div>
+                </div>
+               
+               
+              </div>
+          </section>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
